@@ -4,6 +4,8 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/ChaCha-Real-Estate-Premium/',
+  base: '/ChaCha-Real-Estate-07/',
 })
+
+
 

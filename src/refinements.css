@@ -1,0 +1,516 @@
+/* ==========================================================================
+   ChaCha Real Estate — refinements layer
+   Art-directed editions, kinetic type, and interaction polish.
+   Loaded after index.css so these rules win on equal specificity.
+   ========================================================================== */
+
+/* ----------------------------- editions --------------------------------- */
+.site {
+  --accent-soft: #f0a5b2;
+  --display-font: 'Montserrat', 'Segoe UI', sans-serif;
+  --display-weight: 700;
+}
+
+.site[data-edition='midnight'] {
+  --bg: #101216;
+  --surface: #191d23;
+  --surface-2: #222831;
+  --text: #f1f3f6;
+  --muted: #a0a8b4;
+  --line: rgba(255, 255, 255, .13);
+  --navy: #090c11;
+  --navy2: #171c24;
+  --accent: #e02b49;
+  --accent-dark: #b71e38;
+  --accent-soft: #ff8ea0;
+  --white: #f8f9fb;
+  --shadow: 0 18px 55px rgba(0, 0, 0, .28);
+}
+
+.site[data-edition='heritage'] {
+  --bg: #f7f1e6;
+  --surface: #efe5d4;
+  --surface-2: #e6d9c3;
+  --text: #241a12;
+  --muted: #7b6a55;
+  --line: rgba(58, 42, 28, .18);
+  --navy: #1c130c;
+  --navy2: #2f2116;
+  --accent: #8a5716;
+  --accent-dark: #6b420f;
+  --accent-soft: #e2bd8a;
+  --white: #fffdf8;
+  --shadow: 0 18px 55px rgba(58, 42, 28, .16);
+  background-image:
+    radial-gradient(1100px 560px at 88% -8%, rgba(138, 87, 22, .13), transparent 62%),
+    radial-gradient(900px 500px at -5% 105%, rgba(120, 72, 24, .09), transparent 65%);
+}
+
+[data-edition='heritage'] .brand-mark {
+  background: #241a12;
+  color: #fdf7ec;
+}
+
+[data-edition='heritage'] .brand-mark span {
+  color: #c58b3a;
+}
+
+[data-edition='heritage'] .hero h1,
+[data-edition='heritage'] .section-heading h2,
+[data-edition='heritage'] .heritage-copy h2,
+[data-edition='heritage'] .contact-copy h2,
+[data-edition='heritage'] .modal-content h2,
+[data-edition='heritage'] .form-heading h3 {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+[data-edition='heritage'] .hero h1 em,
+[data-edition='heritage'] .heritage-copy h2 em,
+[data-edition='heritage'] .contact-copy h2 em {
+  font-style: italic;
+}
+
+/* Sections that were pinned to navy follow the active edition. */
+.hero { background: var(--navy); }
+.heritage-section,
+.contact-section { background: var(--navy); }
+.calc-result { background: var(--navy2); }
+.team-initials { background: linear-gradient(135deg, var(--navy), var(--navy2)); }
+.footer { background: color-mix(in srgb, var(--navy) 80%, #000); }
+
+/* Warm accent text, inherited from the edition palette. */
+.eyebrow-light,
+.hero h1 em,
+.heritage-copy h2 em,
+.contact-copy h2 em,
+.heritage-motto,
+.heritage-points svg,
+.result-label,
+.price-line.savings strong,
+.direct-note svg,
+.contact-details > div > span,
+.contact-quote,
+.footer-brand > strong,
+.footer-main > div > small,
+.footer-discount,
+.footer-bottom a,
+.team-initials span,
+.team-photo > span,
+.hero h1 em {
+  color: var(--accent-soft);
+}
+
+[data-edition='heritage'] .eyebrow-light > span:first-child,
+[data-edition='heritage'] .hero-dots button.active i,
+[data-edition='heritage'] .timeline > div > i {
+  background: var(--accent-soft);
+}
+
+[data-edition='heritage'] .timeline > div > i {
+  outline-color: var(--accent);
+}
+
+[data-edition='heritage'] .timeline > div > small,
+[data-edition='heritage'] .timeline-top > strong {
+  color: var(--accent);
+}
+
+[data-edition='heritage'] .announcement {
+  background: #3a2413;
+  color: #f6e7d2;
+}
+
+[data-edition='heritage'] .announcement > a {
+  color: #e8c79b;
+}
+
+/* --------------------------- edition switch ----------------------------- */
+.edition-switch {
+  --cell: 26px;
+  --gap: 2px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  background: var(--surface);
+}
+
+.edition-switch::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 50%;
+  background: var(--text);
+  opacity: .07;
+  transform: translateX(calc((var(--cell) + var(--gap)) * var(--edition-index)));
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+
+.edition-swatch {
+  position: relative;
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  display: grid;
+  place-items: center;
+}
+
+.edition-swatch i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: block;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .22), 0 1px 2px rgba(0, 0, 0, .2);
+  transition: transform .4s cubic-bezier(.22, 1, .36, 1), box-shadow .4s;
+}
+
+.edition-swatch[aria-checked='true'] i {
+  transform: scale(1.32);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--accent);
+}
+
+.edition-swatch:hover i {
+  transform: scale(1.18);
+}
+
+.edition-name {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-width: 58px;
+}
+
+/* --------------------------- kinetic type ------------------------------- */
+.split-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(.5em);
+  filter: blur(8px);
+  animation: wordRise .95s cubic-bezier(.19, 1, .22, 1) forwards;
+}
+
+@keyframes wordRise {
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.split-chars { display: inline; }
+
+.split-char {
+  display: inline-block;
+  opacity: 0;
+  animation: charRise .85s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+@keyframes charRise {
+  from { opacity: 0; transform: translateY(.4em) rotate(2deg); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* Scroll-reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .9s cubic-bezier(.22, 1, .36, 1), transform .9s cubic-bezier(.22, 1, .36, 1);
+}
+
+[data-reveal].in-view {
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal] .eyebrow > span:first-child {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .9s .15s cubic-bezier(.22, 1, .36, 1);
+}
+
+[data-reveal].in-view .eyebrow > span:first-child {
+  transform: scaleX(1);
+}
+
+/* Navigation underline draw */
+.nav a { position: relative; }
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .38s cubic-bezier(.22, 1, .36, 1);
+}
+
+.nav a:hover::after,
+.nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Kinetic marquee band */
+.kinetic-strip {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 0;
+  background: var(--bg);
+  border-block: 1px solid var(--line);
+}
+
+.kinetic-strip::before,
+.kinetic-strip::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.kinetic-strip::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+.kinetic-strip::after { right: 0; background: linear-gradient(270deg, var(--bg), transparent); }
+
+.kinetic-track {
+  display: flex;
+  width: max-content;
+  animation: kineticScroll 34s linear infinite;
+}
+
+.kinetic-strip:hover .kinetic-track { animation-play-state: paused; }
+
+.kinetic-row {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding-right: 26px;
+}
+
+.kinetic-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  white-space: nowrap;
+  font-size: clamp(26px, 3.4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  color: var(--text);
+}
+
+@supports (-webkit-text-stroke: 1px black) {
+  .kinetic-row span {
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--text) 48%, transparent);
+  }
+}
+
+.kinetic-row span i {
+  font-style: normal;
+  font-size: 14px;
+  color: var(--accent);
+  -webkit-text-stroke: 0;
+}
+
+@keyframes kineticScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* --------------------------- interaction polish ------------------------- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Cross-fade is handled by the circular lens wipe. */
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-group(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Brand monogram: keep the R beside the C as a superscript, not stacked. */
+.brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.brand-mark span {
+  align-self: auto;
+  margin: -11px 0 0 -2px;
+  line-height: 1;
+}
+
+/* Keep the slide counter clear of the floating WhatsApp button. */
+.hero-bottom { padding-right: 66px; }
+
+/* Hero type sits on imagery in every edition. */
+.hero .split-word,
+.hero .split-char { color: inherit; }
+
+.hero h1 em { color: var(--accent-soft); }
+
+/* ------------------------- display type in motion ----------------------- */
+/* A sheen that travels across the italic accent lines. Inside @supports so
+   browsers without background-clip:text keep the plain accent colour. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero h1 em,
+  .heritage-copy h2 em,
+  .contact-copy h2 em,
+  .footer-brand > strong {
+    background-image: linear-gradient(
+      100deg,
+      var(--accent-soft) 0%,
+      rgba(255, 255, 255, .78) 30%,
+      var(--accent-soft) 48%,
+      var(--accent-soft) 100%
+    );
+    background-size: 260% 100%;
+    background-position: 0% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: typeSheen 9s ease-in-out infinite;
+  }
+}
+
+@keyframes typeSheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Headlines are wiped up into place as their block scrolls in. */
+[data-reveal] h2 {
+  clip-path: inset(-25% 0 100% 0);
+  transition: clip-path 1.1s cubic-bezier(.22, 1, .36, 1) .08s;
+  will-change: clip-path;
+}
+
+[data-reveal].in-view h2 {
+  clip-path: inset(-25% -5% -30% -5%);
+}
+
+/* Eyebrow labels settle their tracking as they arrive. */
+[data-reveal] .eyebrow {
+  letter-spacing: .3em;
+  opacity: .25;
+  transition:
+    letter-spacing 1.05s cubic-bezier(.22, 1, .36, 1),
+    opacity .8s ease .1s;
+}
+
+[data-reveal].in-view .eyebrow {
+  letter-spacing: .18em;
+  opacity: 1;
+}
+
+/* Property titles draw a hairline of accent on hover. */
+.property-card h3 button {
+  position: relative;
+  display: inline-block;
+}
+
+.property-card h3 button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+
+.property-card:hover h3 button::after,
+.property-card h3 button:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* The full stop after a headline breathes. */
+.red-dot {
+  display: inline-block;
+  animation: dotPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: none; }
+  50% { opacity: .55; transform: translateY(-.05em) scale(.82); }
+}
+
+/* Detail-panel heading lands with the modal. */
+.modal-content h2 {
+  animation: titleIn .85s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes titleIn {
+  from { opacity: 0; transform: translateY(16px); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* The new full-length portrait is framed around the face, not the ceiling. */
+.team-featured .team-photo img {
+  object-position: center 26%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 em,
+  .heritage-copy h2 em,
+  .contact-copy h2 em,
+  .footer-brand > strong {
+    animation: none;
+    background-image: none;
+    color: var(--accent-soft);
+    -webkit-text-fill-color: var(--accent-soft);
+  }
+
+  [data-reveal] h2 { clip-path: none; }
+  [data-reveal] .eyebrow { letter-spacing: .18em; opacity: 1; }
+  .red-dot,
+  .modal-content h2 { animation: none; }
+}
+
+@media (max-width: 1100px) {
+  .edition-name { display: none; }
+}
+
+@media (max-width: 580px) {
+  .edition-switch { --cell: 24px; padding: 3px; }
+  .hero-bottom { padding-right: 56px; }
+  .edition-switch::before { top: 3px; left: 3px; }
+  .edition-swatch i { width: 12px; height: 12px; }
+  .kinetic-strip { padding: 18px 0; }
+  .kinetic-row { gap: 18px; padding-right: 18px; }
+  .kinetic-row span { gap: 18px; }
+}
